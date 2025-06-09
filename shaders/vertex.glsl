@@ -19,5 +19,5 @@ void main(){
     }
     gl_Position = vec4(dot(vertex_position, cam_x)*zoom, y_cof*dot(vertex_position, cam_y)*zoom, (dot(vertex_position, cam_z))*0.8, 1);
     h = in_h;
-    light_cof = max(dot(light_vec,normal),0.05);
+    light_cof = 1+min(dot(light_vec,normal),0)*0.0; //max(dot(light_vec,normal),0.05);
 }

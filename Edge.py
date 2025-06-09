@@ -1,10 +1,18 @@
 from typing import List
 from Vertex import Vertex
+from pygame import Vector3
+import random
+from constants import NOISE_BEGIN_STEP
+
+
+def aver_vec3(v0, v1):
+    vert = Vertex((v0.x + v1.x) / 2, (v0.y + v1.y) / 2, (v0.z + v1.z) / 2,v0=v0,v1=v1)
+    # print('!')
+    # vert.set_h((v0.h+v1.h)/2)
+    return vert
 
 
 class Edge:
-    maxh = 0
-    minh = float('inf')
 
     def __init__(self, v0: Vertex, v1: Vertex, v2: Vertex, h=10, p=0, parent=None):
         self.verts: List[Vertex] = [v0, v1, v2]
@@ -17,7 +25,7 @@ class Edge:
         self.plate = None
         self.parent = parent
         self.gen_neighbours = []
-        self.normal = ((v0 - v1).cross(v1 - v2)).normalize()
+        self.normal = Vector3(((v0 - v1).cross(v1 - v2))).normalize()
 
         self.v_subedges = {
             self.verts[0]: None,
@@ -62,6 +70,9 @@ class Edge:
                         break
             else:
                 m = aver_vec3(self.verts[i], self.verts[(i + 1) % 3]).normalize()
+                m.step = max(self.verts[i].step, self.verts[(i + 1) % 3].step) + 1
+                if NOISE_BEGIN_STEP <= m.step:
+                    m.h = m.h + random.random()*(0.5**(m.step-NOISE_BEGIN_STEP))*2-(0.5**(m.step-NOISE_BEGIN_STEP))
                 verts.append(m)
                 self.midpoints[self.verts[i]][self.verts[(i + 1) % 3]] = m
                 self.midpoints[self.verts[(i + 1) % 3]][self.verts[i]] = m

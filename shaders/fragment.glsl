@@ -8,15 +8,15 @@ uniform float min_h;
 uniform float wtr_h_cof;
 
 void main() {
-    float rh = (h-min_h)/(max_h-min_h);
-    float wh = wtr_h_cof;
-    if (rh>wh){
-        float cl = (rh-wh)/(1.0-wh);
+//    float rh = (h-min_h)/(max_h-min_h);
+//    float wh = wtr_h_cof;
+//    float cof = (0.5+h/2.0)*light_cof;
+//    frag_cl = vec4(cof,cof,cof, 1);
+    if (h>wtr_h_cof){
+        float cl = (h-wtr_h_cof)/(1.0-wtr_h_cof);
         frag_cl = vec4(min(1,cl*2)*light_cof,min(1,(1-cl)*2)*light_cof,0,1);
     }else{
-        float cl = rh/wh;
-        float cof = 2*(-pow(light_cof,2)*(light_cof-1.5));
-        frag_cl = vec4(pow(cl,8)*0.8*cof,pow(cl,3)*0.8*cof,1*cof, 1);
+        frag_cl = vec4(0.0,0.0,1.0, 1.0);
     }
 
 
