@@ -5,6 +5,7 @@ from Edge import Edge
 from pygame import Vector3
 import asyncio
 import random
+from constants import GENERATION_STEPS_AMOUNTS
 
 
 class Planet:
@@ -15,7 +16,7 @@ class Planet:
         self.gl_vertices = []
         self.focus_vec = Vector3(0, 0, 1)
         self.zoom = 1
-        steps = 6
+        steps = GENERATION_STEPS_AMOUNTS
         for step in range(0, steps):
             nedges = []
             for e in self.edges:

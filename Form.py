@@ -59,15 +59,24 @@ class Form:
         glBufferData(GL_ARRAY_BUFFER, self.gl_buffer.nbytes, self.gl_buffer, GL_STATIC_DRAW)
         pos = glGetAttribLocation(self.shader_prog, 'vertex_position')
         glEnableVertexAttribArray(pos)
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, self.gl_buffer.itemsize * 7, ctypes.c_void_p(0))
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, self.gl_buffer.itemsize * 11, ctypes.c_void_p(0))
         cl = glGetAttribLocation(self.shader_prog, 'in_h')
         glEnableVertexAttribArray(cl)
-        glVertexAttribPointer(1, 1, GL_FLOAT, GL_FALSE, self.gl_buffer.itemsize * 7,
+        glVertexAttribPointer(1, 1, GL_FLOAT, GL_FALSE, self.gl_buffer.itemsize * 11,
                               ctypes.c_void_p(self.gl_buffer.itemsize * 3))
         norm = glGetAttribLocation(self.shader_prog, 'normal')
         glEnableVertexAttribArray(norm)
-        glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, self.gl_buffer.itemsize * 7,
+        glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, self.gl_buffer.itemsize * 11,
                               ctypes.c_void_p(self.gl_buffer.itemsize * 4))
+        side_id = glGetAttribLocation(self.shader_prog, 'side_id')
+        glEnableVertexAttribArray(side_id)
+        glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, self.gl_buffer.itemsize * 11,
+                              ctypes.c_void_p(self.gl_buffer.itemsize * 7))
+        side_h_vec_in = glGetAttribLocation(self.shader_prog, 'side_h_vec_in')
+        glEnableVertexAttribArray(side_h_vec_in)
+        glVertexAttribPointer(4, 3, GL_FLOAT, GL_FALSE, self.gl_buffer.itemsize * 11,
+                              ctypes.c_void_p(self.gl_buffer.itemsize * 8))
+
         self.time_loc = glGetUniformLocation(self.shader_prog, 'time')
         self.cam_x_loc = glGetUniformLocation(self.shader_prog, 'cam_x')
         self.cam_y_loc = glGetUniformLocation(self.shader_prog, 'cam_y')

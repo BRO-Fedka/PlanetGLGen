@@ -6,7 +6,7 @@ from constants import NOISE_BEGIN_STEP
 
 
 def aver_vec3(v0, v1):
-    vert = Vertex((v0.x + v1.x) / 2, (v0.y + v1.y) / 2, (v0.z + v1.z) / 2,v0=v0,v1=v1)
+    vert = Vertex((v0.x + v1.x) / 2, (v0.y + v1.y) / 2, (v0.z + v1.z) / 2, v0=v0, v1=v1)
     # print('!')
     # vert.set_h((v0.h+v1.h)/2)
     return vert
@@ -72,7 +72,8 @@ class Edge:
                 m = aver_vec3(self.verts[i], self.verts[(i + 1) % 3]).normalize()
                 m.step = max(self.verts[i].step, self.verts[(i + 1) % 3].step) + 1
                 if NOISE_BEGIN_STEP <= m.step:
-                    m.h = m.h + random.random()*(0.5**(m.step-NOISE_BEGIN_STEP))*2-(0.5**(m.step-NOISE_BEGIN_STEP))
+                    m.h = m.h + random.random() * (0.5 ** (m.step - NOISE_BEGIN_STEP)) * 2 - (
+                                0.5 ** (m.step - NOISE_BEGIN_STEP))
                 verts.append(m)
                 self.midpoints[self.verts[i]][self.verts[(i + 1) % 3]] = m
                 self.midpoints[self.verts[(i + 1) % 3]][self.verts[i]] = m
@@ -105,5 +106,6 @@ class Edge:
             cntr_e.edges.append(self.v_subedges[_])
 
     def get_as_vert(self):
-        return *self.verts[0].get_as_vert(), *self.normal.xyz, *self.verts[1].get_as_vert(), *self.normal.xyz, * \
-        self.verts[2].get_as_vert(), *self.normal.xyz
+        return *self.verts[0].get_as_vert(), *self.normal.xyz, 0, self.verts[0].h, self.verts[1].h, self.verts[2].h, * \
+        self.verts[1].get_as_vert(), *self.normal.xyz, 1, self.verts[0].h, self.verts[1].h, self.verts[2].h, * \
+                   self.verts[2].get_as_vert(), *self.normal.xyz, 2, self.verts[0].h, self.verts[1].h, self.verts[2].h
