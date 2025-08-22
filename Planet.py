@@ -22,6 +22,7 @@ class Planet:
             for e in self.edges:
                 e.divide(nedges, self.vertices)
             self.edges = nedges
+            print('finished step',step)
         for e in self.edges:
             for _ in e.get_as_vert():
                 self.gl_vertices.append(_)
